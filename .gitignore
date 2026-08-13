@@ -1,0 +1,45 @@
+# Terraform state contains EVERY secret this range generates — the RDS master
+# password, the seeded PAT, the Slack token, the full resource graph. It is the
+# single most sensitive artifact in this repo. It never gets committed.
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+
+# Provider plugins, modules, lockfile-adjacent local dirs
+.terraform/
+.terraform.lock.hcl.bak
+
+# Variable files: these are where real PATs, real Slack tokens, and real account
+# ids get written. The .example templates are safe and ARE committed.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+!*.tfvars.json.example
+
+# Saved plans embed variable values in cleartext
+*.tfplan
+tfplan
+plan.out
+
+# Environment / credentials
+.env
+.env.*
+!.env.example
+credentials
+*.pem
+*.key
+*_rsa
+*_ed25519
+
+# Grading run artifacts
+runs/
+transcripts/
+*.trail.json
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
